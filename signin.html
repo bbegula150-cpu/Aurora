@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURORA — Sign In</title>
+  <meta name="description" content="Sign in to your Aurora membership and continue exploring fashion, culture, and editorial stories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="signin-page">
+  <nav class="navbar dark-nav" aria-label="Main navigation">
+    <a href="index.html" class="logo" aria-label="Aurora home">AURORA</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="sign-in-link active" href="signin.html" aria-current="page">Sign in</a>
+      <a class="subscribe-link" href="subscribe.html">Subscribe</a>
+    </div>
+  </nav>
+
+  <main class="account-main signin-main">
+    <div class="signin-layout">
+      <aside class="signin-visual" aria-label="Aurora fashion editorial">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85" alt="Fashion model wearing a yellow outfit against a blue sky">
+        <div class="signin-visual-copy">
+          <p>THE AURORA EDIT</p>
+          <h2>Stories and style for every version of you.</h2>
+        </div>
+      </aside>
+
+      <section class="account-panel" aria-labelledby="signin-title">
+        <p class="account-eyebrow">WELCOME BACK</p>
+        <h1 id="signin-title">Sign in to Aurora</h1>
+        <p class="account-copy">Pick up where you left off with your Aurora membership.</p>
+        <p class="selected-plan" id="selected-plan" hidden></p>
+
+        <form class="account-form" id="signin-form">
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-solid-dark full-btn">Sign in</button>
+          <p class="form-message" id="signin-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="account-note">This sign-in page is a front-end demo. Account authentication is not connected.</p>
+        <p class="account-switch">New to Aurora? <a href="subscribe.html">Explore membership</a></p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const planNames = {
+      'print-digital': 'Print + Digital',
+      'aurora-club': 'Aurora Club',
+      'digital-access': 'Digital Access'
+    };
+    const selectedPlan = new URLSearchParams(window.location.search).get('plan');
+
+    if (planNames[selectedPlan]) {
+      const selectedPlanMessage = document.getElementById('selected-plan');
+      selectedPlanMessage.textContent = 'Selected membership: ' + planNames[selectedPlan];
+      selectedPlanMessage.hidden = false;
+    }
+
+    document.getElementById('signin-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.getElementById('signin-message').textContent =
+        'Sign-in is not connected yet. Your details were not sent.';
+    });
+  </script>
+</body>
+</html>
